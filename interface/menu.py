@@ -6,7 +6,7 @@ import streamlit as st
 
 from interface import icones as I
 from interface import lien, style
-from interface.parametres import (AIDE_ICDED_AVANT_RETEX, AIDE_IGH_GRISE, AIDES_REMPLACEES, ETAPES, LIBELLES,
+from interface.parametres import (AFFICHER_LIENS_OUTILS, AIDE_ICDED_AVANT_RETEX, AIDE_IGH_GRISE, AIDES_REMPLACEES, ETAPES, LIBELLES,
                                   LIBELLE_THEME, LIEN_ZONES, MESSAGE_HORS_CHAMP_MENU, RENVOI_TRAVAUX, SREF_RENVOI_TRAVAUX, TEXTE_AGREMENT,
                                   TEXTE_ALTITUDE, TEXTE_CARBONE, TEXTE_SMOYLGT, TITRE_MENU, URL_ZONES)
 from seuils_re2020 import decret_applicable, donnees, hors_champ_saisie
@@ -63,8 +63,9 @@ def _batiment():
                      **champ("usage_id"))
         usage = etat["usage_id"]
         st.selectbox(options=DEPARTEMENTS, format_func=libelle_departement, **champ("departement"))
-        st.markdown(f'<div class="lien-zones">{I.ico_html(I.LIENS["zones"])}<a href="{URL_ZONES}" target="_blank" rel="noopener noreferrer">'
-                    f'{LIEN_ZONES}<span class="sr-only"> (nouvel onglet)</span></a></div>', unsafe_allow_html=True)
+        if AFFICHER_LIENS_OUTILS:
+            st.markdown(f'<div class="lien-zones">{I.ico_html(I.LIENS["zones"])}<a href="{URL_ZONES}" target="_blank" rel="noopener noreferrer">'
+                        f'{LIEN_ZONES}<span class="sr-only"> (nouvel onglet)</span></a></div>', unsafe_allow_html=True)
         st.selectbox(options=ALTITUDES, format_func=lambda a: LIBELLES_ALTITUDE[a][len("altitude "):],
                      **champ("altitude"))
         st.caption(TEXTE_ALTITUDE)

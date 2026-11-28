@@ -17,6 +17,9 @@ PIED_DE_PAGE = ("Document non officiel, à utiliser avec toutes les vérificatio
                 "Guillaume Meunier.")
 
 # ─── Adresses ────────────────────────────────────────────────────────────────
+# Liens vers les autres outils (carte des zones, Météo & Chaleur, Lecteur RSEE) : masqués pour l'instant.
+# Passer à True pour les réafficher (menu et carte « Pour aller plus loin »).
+AFFICHER_LIENS_OUTILS = False
 URL_DEPOT = "https://github.com/alliages/seuils-re2020"
 URL_ZONES = "https://alliages.github.io/zones-climatiques-re2020/"
 URL_METEO = "https://vulgarisateurdh.streamlit.app/"

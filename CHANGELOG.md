@@ -30,6 +30,8 @@ Thème sombre avec sélecteur, accessibilité et typographie (revue selon les We
   apostrophes courbes, « °C·h » ; textes « Surface des travaux », « Part de l'existant » et « DH Effinergie »
   déplacés dans `interface/parametres.py` ; « Copier le texte » renommé « Voir le texte ». L'export texte
   reste en caractères simples.
+- **Liens masqués pour l'instant** : carte des zones climatiques (menu et carte « Pour aller plus loin »), Météo & Chaleur
+  et Lecteur RSEE. Drapeau `AFFICHER_LIENS_OUTILS` dans `interface/parametres.py`.
 - Non repris : onglet actif dans l'URL (les onglets Streamlit utilisent leur libellé, icône comprise,
   comme valeur) ; séparateur décimal des champs numériques (non réglable dans Streamlit).
 
