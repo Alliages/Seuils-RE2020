@@ -9,7 +9,7 @@ import streamlit as st
 
 from interface import icones as I
 from interface.parametres import (AUTRES_OUTILS, BOUTON_TELECHARGER, COLONNES_NEUF, COPIER_TEXTE, NOM_FICHIER_EXPORT,
-                                  TEXTE_DETAIL_MODULATIONS, TEXTE_EFFINERGIE, TEXTE_LIEN, TITRE_AUTRES_OUTILS,
+                                  LIBELLE_DH_EFFINERGIE, TEXTE_DETAIL_MODULATIONS, TEXTE_EFFINERGIE, TEXTE_LIEN, TITRE_AUTRES_OUTILS,
                                   TITRES_CARTES, URL_DEPOT, URL_OFFICIEL, URL_WIKIPEDIA, URL_ZONES)
 from interface.style import BRONZE_SPICE, carte_seuil
 from seuils_re2020 import alertes
@@ -19,7 +19,7 @@ from seuils_re2020.variables import INDICATEURS, NOMS_MOYENS, USAGES_EFFINERGIE
 
 
 def titre_carte(cle):
-    st.markdown(f'<div class="titre-carte">{I.ico_html(I.CARTES[cle])}{TITRES_CARTES[cle]}</div>',
+    st.markdown(f'<h2 class="titre-carte">{I.ico_html(I.CARTES[cle])}{TITRES_CARTES[cle]}</h2>',
                 unsafe_allow_html=True)
 
 
@@ -67,7 +67,7 @@ def _detail(projet, resultats):
         for cle, nom, unite, dec, _famille in INDICATEURS:
             r = resultats[cle]
             symbolique, chiffres = formules(cle, nom, r)
-            with st.expander(f"{I.ico(I.SEUILS[cle])} {nom} = {nombre_fr(r.valeur, dec)} {unite}"):
+            with st.expander(f"{I.ico(I.SEUILS[cle])} {nom} = {nombre_fr(r.valeur, dec)} {unite}"):
                 st.markdown(f'<div class="formule">{escape(symbolique)}</div>'
                             f'<div class="formule chiffres">{escape(chiffres)}</div>', unsafe_allow_html=True)
                 if r.moyen is not None:
@@ -96,7 +96,7 @@ def _cartes_laterales(projet, resultats, adresse, export):
     if projet.usage_id in USAGES_EFFINERGIE:
         with st.container(key="carte_effinergie"):
             titre_carte("effinergie")
-            st.write(f"DH Effinergie : **{nombre_fr(resultats['dh_effinergie'].valeur, 0)}** °C.h")
+            st.write(f"{LIBELLE_DH_EFFINERGIE} : **{nombre_fr(resultats['dh_effinergie'].valeur, 0)}**\u00a0°C·h")
             st.caption(TEXTE_EFFINERGIE)
 
     with st.container(key="carte_liens"):

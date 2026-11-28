@@ -66,7 +66,7 @@ def test_nombre_de_logements_entier():
 
 def test_agrement_en_pourcentage_de_la_shab():
     app = lancer({"agr": "450", "sref": "3000"})
-    assert any("15,0 % de la SHAB" in c.value for c in app.sidebar.caption)
+    assert any("15,0 % de la SHAB" in c.value for c in app.sidebar.caption)
 
 
 def test_deux_onglets_et_icones():
@@ -87,7 +87,7 @@ def test_alerte_petite_surface_selon_usage():
 
 
 def test_renvoi_extension_sous_200_m2():
-    renvoi = lambda app: any("voir l'onglet" in m.value for m in app.sidebar.markdown)
+    renvoi = lambda app: any("voir l’onglet" in m.value for m in app.sidebar.markdown)
     assert renvoi(lancer({"sref": "199"}))
     assert not renvoi(lancer({"sref": "200"}))
 
@@ -146,7 +146,42 @@ def test_usage_soumis_depuis_le_1er_mai_2026():
     avant_mai = lancer({**hotel, "mai": "0"})
     assert not avant_mai.exception and len(avant_mai.tabs) == 0
     assert any("pas soumis à la RE2020" in e.value for e in avant_mai.error)
-    assert any("pas soumis à la RE2020" in e.value for e in avant_mai.sidebar.error)
+    assert any("Aucun seuil pour cet usage" in e.value for e in avant_mai.sidebar.error)
     mai_juin = lancer(hotel)
     assert len(mai_juin.tabs) == 2 and "entre le 1er mai et le 30 juin 2026" in textes(mai_juin)
     assert len(lancer({"usage": "8", "pc": "2022 à 2024"}).tabs) == 0
+
+
+# ─── Accessibilité, bornes des champs, thème (1.2.0) ─────────────────────────
+def page_html(app):
+    return " ".join(m.value for m in app.markdown)
+
+
+def test_titre_de_niveau_1_et_icones_masquees():
+    html = page_html(lancer())
+    assert html.count("<h1 ") == 1 and "<h2 " in html
+    assert '<span class="ico">' not in html and 'class="ico" aria-hidden="true"' in html
+
+
+def test_bornes_des_champs_alignees_sur_le_lien():
+    app = lancer()
+    sref = next(n for n in app.sidebar.number_input if n.key == "sref")
+    assert sref.max == lien.VALEURS_MAX["sref"]
+    hsp = next(n for n in app.sidebar.number_input if n.key == "hsp")
+    assert hsp.max == lien.VALEURS_MAX["hsp"]
+
+
+def test_theme_sombre_et_lien():
+    clair = lancer()
+    assert "color-scheme: dark" not in page_html(clair)
+    sombre = lancer({"theme": "sombre"})
+    assert not sombre.exception and "color-scheme: dark" in page_html(sombre)
+    assert sombre.query_params["theme"] == "sombre"
+    auto = lancer({"theme": "auto"})
+    assert "prefers-color-scheme: dark" in page_html(auto)
+    assert lancer({"theme": "rose"}).session_state["theme"] == "clair"       # valeur inconnue : ignorée
+
+
+def test_explication_igh_visible_quand_la_case_est_grisee():
+    app = lancer({"pc": "2022 à 2024"})
+    assert any("décret n° 2026-200" in c.value for c in app.sidebar.caption)

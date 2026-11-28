@@ -43,4 +43,4 @@ def ico_libelle(champ, texte):
 def ico_html(nom, couleur=None):
     """Icône dans du HTML (cartes, bandeau…) ; la taille suit le texte qui l'entoure."""
     style = f' style="color:{couleur}"' if couleur else ""
-    return f'<span class="ico"{style}>{escape(nom)}</span>'
+    return f'<span class="ico" aria-hidden="true"{style}>{escape(nom)}</span>'

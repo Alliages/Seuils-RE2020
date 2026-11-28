@@ -50,7 +50,7 @@ def test_formules_symbolique_et_chiffree():
 def test_details_toutes_les_saisies_utiles():
     p = replace(PROJET, sagrement=400, sref=3130)
     texte = details(p)
-    assert "agrément 400 m² (12,8 % de la SHAB)" in texte and "HSP" in texte and "lot 13" in texte
+    assert "agrément 400 m² (12,8 % de la SHAB)" in texte and "HSP" in texte and "lot 13" in texte
     assert "combles" not in texte                      # sans objet pour un logement collectif
 
 

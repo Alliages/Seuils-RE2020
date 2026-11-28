@@ -7,6 +7,7 @@ version de l'outil en ligne. Aucune donnée n'est stockée sur un serveur.
 import math
 from urllib.parse import urlencode
 
+from interface.style import THEMES
 from seuils_re2020 import donnees
 from seuils_re2020.variables import (ALTITUDES, CATEGORIES, CLASSES_INERTIE, EXPOSITIONS_BRUIT, PERIODES_PC,
                                      TYPOLOGIES_TRAVAUX, VERSION)
@@ -40,6 +41,8 @@ CHAMPS = {
     # onglet Extension et surélévation (hors calcul des seuils)
     "typologie": ("travaux", str, "extension"),
     "sexistant": ("sexist", float, 1000.0),
+    # affichage (clair, sombre ou auto = réglage du système)
+    "theme": ("theme", str, "clair"),
 }
 DEFAUTS = {champ: defaut for champ, (_nom, _type, defaut) in CHAMPS.items()}
 PARAM_VERSION = "v"
@@ -54,7 +57,7 @@ def _choix():
     return {"usage_id": set(donnees.usages()), "departement": set(donnees.zones_par_departement()),
             "altitude": set(ALTITUDES), "periode_pc": set(PERIODES_PC), "categorie": set(CATEGORIES),
             "exposition_bruit": set(EXPOSITIONS_BRUIT), "classe_inertie": set(CLASSES_INERTIE),
-            "typologie": set(TYPOLOGIES_TRAVAUX)}
+            "typologie": set(TYPOLOGIES_TRAVAUX), "theme": set(THEMES)}
 
 
 def _convertir(texte, type_):

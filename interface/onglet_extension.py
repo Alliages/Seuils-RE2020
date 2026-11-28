@@ -7,10 +7,11 @@ from html import escape
 import streamlit as st
 
 from interface import icones as I
-from interface.menu import champ
+from interface.menu import borne_max, champ
 from interface.onglet_neuf import titre_carte
 from interface.parametres import (AVERTISSEMENT_TRAVAUX_AVANT_RETEX, COLONNES_TYPOLOGIE, LARGEURS_ENCADRES,
-                                  MENTION_EXPORT_TRAVAUX, NOTE_BORNES, TEXTE_SEUILS_TRAVAUX, TEXTE_VALIDER,
+                                  MENTION_EXPORT_TRAVAUX, NOTE_BORNES, TEXTE_PART_EXISTANT, TEXTE_SEUILS_TRAVAUX,
+                                  TEXTE_SURFACE_TRAVAUX, TEXTE_VALIDER,
                                   TITRE_BORNES, TITRES_CARTES, URL_ARTICLE_50_3, URL_FICHE_EXTENSION)
 from interface.style import carte_seuil
 from seuils_re2020 import avant_retex, regime_travaux
@@ -33,23 +34,23 @@ def afficher(projet, resultats):
 def _saisies(projet, unite):
     """Type de travaux et Sref existante ; renvoie le régime retenu."""
     with st.container(key="carte_extension"):
-        st.markdown(f'<div class="titre-carte">{I.ico_html(I.CARTES["extension"])}{TITRES_CARTES["extension"]}'
+        st.markdown(f'<h2 class="titre-carte">{I.ico_html(I.CARTES["extension"])}{TITRES_CARTES["extension"]}'
                     f'<span class="titre-complement">{escape(libelle_usage(projet.usage_id))} · zone {projet.zone}'
-                    f'</span></div>', unsafe_allow_html=True)
+                    f'</span></h2>', unsafe_allow_html=True)
         _gauche, milieu, _droite = st.columns(COLONNES_TYPOLOGIE)
         milieu.radio(options=list(TYPOLOGIES_TRAVAUX), format_func=TYPOLOGIES_TRAVAUX.get, horizontal=True,
                      **champ("typologie"))
         # deux encadrés : surface existante (saisie) et surface des travaux (rappel du menu)
         _m1, case_existant, _m2, case_travaux, _m3 = st.columns(LARGEURS_ENCADRES)
         with case_existant.container(key="encadre_existant"):
-            st.number_input(min_value=1.0, step=10.0, **champ("sexistant", unite=unite))
+            st.number_input(min_value=1.0, max_value=borne_max("sexistant"), step=10.0, **champ("sexistant", unite=unite))
             st.caption(TEXTE_VALIDER)
         regime = regime_travaux(projet.usage_id, etat["typologie"], projet.sref, etat["sexistant"], projet.zone,
                                 projet.climatise)
         with case_travaux.container(key="encadre_travaux"):
-            st.markdown(f'<div class="rappel-travaux">Surface des travaux (Sref du menu) :<br>'
-                        f'<span class="valeur-travaux">{nombre_fr(projet.sref, 0)} {unite}</span>'
-                        f'<div class="part-existant">Part de l\'existant : <b>{nombre_fr(100 * regime.part, 1)} %</b>'
+            st.markdown(f'<div class="rappel-travaux">{TEXTE_SURFACE_TRAVAUX}<br>'
+                        f'<span class="valeur-travaux">{nombre_fr(projet.sref, 0)} {unite}</span>'
+                        f'<div class="part-existant">{TEXTE_PART_EXISTANT} <b>{nombre_fr(100 * regime.part, 1)} %</b>'
                         f'</div></div>', unsafe_allow_html=True)
     return regime
 
@@ -87,6 +88,6 @@ def _justification(regime):
                   "retenu": ["oui" if v else "" for _o, _c, _r, v in regime.cas_testes]})
         with st.expander(f"{I.ico(I.DIVERS['alerte'])} {TITRE_BORNES}"):
             st.write(NOTE_BORNES)
-        st.markdown(f"- [{I.ico(I.LIENS['officiel'])} Article 50-3 de l'arrêté du 4 août 2021]({URL_ARTICLE_50_3})\n"
-                    f"- [{I.ico(I.LIENS['officiel'])} Fiche d'application DHUP « extension et construction "
-                    f"< 50 m² »]({URL_FICHE_EXTENSION})")
+        st.markdown(f"- [{I.ico(I.LIENS['officiel'])} Article 50-3 de l’arrêté du 4 août 2021]({URL_ARTICLE_50_3})\n"
+                    f"- [{I.ico(I.LIENS['officiel'])} Fiche d’application DHUP « extension et construction "
+                    f"< 50 m² »]({URL_FICHE_EXTENSION})")

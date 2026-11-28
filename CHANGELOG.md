@@ -3,6 +3,36 @@
 Numérotation : 0.8.x et 0.9.x tant que l'outil n'était pas validé, puis 1.0.0 (version initiale).
 Chiffre pair = évolution importante, chiffre impair = correction.
 
+## 1.2.0 — 28 novembre 2026
+
+Thème sombre avec sélecteur, accessibilité et typographie (revue selon les Web Interface Guidelines de Vercel).
+
+- **Thème sombre** : sélecteur Clair / Sombre / Auto (système) en haut du menu, repris dans le lien de
+  sauvegarde (paramètre `theme`). Les éléments natifs de Streamlit sont surchargés par CSS
+  (`CSS_SOMBRE` dans `interface/style.py`) : à revérifier à chaque mise à jour de Streamlit.
+- **Accessibilité** : titre de page en `<h1>` et titres de cartes en `<h2>` ; icônes HTML masquées aux
+  lecteurs d'écran (`aria-hidden`) ; icône de la carte carbone en bleu nuit (contraste) ; texte bronze
+  foncé au survol des onglets ; anneau de focus visible (champs sans changement d'épaisseur de bordure,
+  `:focus-visible` sur étapes, onglets, boutons, liens) ; explication de la case IGH grisée affichée sous
+  la case ; lien de la carte des zones et logo du HUB annoncés comme s'ouvrant dans un nouvel onglet,
+  avec `rel="noopener noreferrer"` ; date de version lisible par les lecteurs d'écran ; lien vers
+  cartes.gouv.fr sorti de l'infobulle de l'altitude.
+- **Mouvement et mise en page** : transition limitée à `transform`, aucune animation si le système
+  demande un mouvement réduit ; logos avec dimensions explicites (pas de décalage au chargement) ; titre
+  complet des cartes en infobulle ; libellé de l'encadré « Sref des locaux existants » sur plusieurs
+  lignes ; flèche du bandeau de régime masquée sous 1 100 px ; bouton du menu replacé et titre réduit sur
+  téléphone ; chiffres tabulaires.
+- **Champs** : `max_value` de chaque champ numérique aligné sur `lien.VALEURS_MAX`. Avant, une valeur
+  saisie au-delà (Sref de 10 000 000 m², par exemple) était acceptée, puis refusée à la relecture du lien
+  sauvegardé, qui revenait à la valeur par défaut.
+- **Messages** : le message « hors champ » du menu est distinct de celui de la page et indique quoi faire.
+- **Typographie** : espaces insécables avant les unités, les pourcentages et dans les guillemets « »,
+  apostrophes courbes, « °C·h » ; textes « Surface des travaux », « Part de l'existant » et « DH Effinergie »
+  déplacés dans `interface/parametres.py` ; « Copier le texte » renommé « Voir le texte ». L'export texte
+  reste en caractères simples.
+- Non repris : onglet actif dans l'URL (les onglets Streamlit utilisent leur libellé, icône comprise,
+  comme valeur) ; séparateur décimal des champs numériques (non réglable dans Streamlit).
+
 ## 1.1.0 — 12 novembre 2026
 
 PC 2022-2024 calculés avec l'annexe R.172-4 antérieure au décret n° 2024-1258, usages soumis depuis

@@ -14,7 +14,7 @@ from interface import icones as I
 from interface import lien, menu, onglet_extension, onglet_neuf
 from interface.parametres import (COLONNES_ENTETE, INFOBULLE_HUB, INFOBULLE_VERSION, LIBELLE_VERSION, MESSAGE_HORS_CHAMP,
                                   ONGLETS, PIED_DE_PAGE, TITRE, URL_HUB, VALEURS_NEUTRES)
-from interface.style import CSS, logo, logo_hub
+from interface.style import css, logo, logo_hub
 from seuils_re2020 import Projet, calculer, donnees, hors_champ
 from seuils_re2020.presentation import champs_utiles, evolution, texte_export
 
@@ -24,7 +24,6 @@ CHAMPS_PROJET = {f.name for f in fields(Projet)}
 # Favicon : hexagone à six secteurs, un par indicateur (source vectorielle : static/favicon.svg)
 FAVICON = str(Path(__file__).parent / "static" / "favicon.png")
 st.set_page_config(page_title=TITRE, page_icon=FAVICON, layout="wide", initial_sidebar_state="expanded")
-st.markdown(CSS, unsafe_allow_html=True)
 
 # ─── État : lien (au premier affichage), puis valeurs conservées d'un écran à l'autre ──
 etat = st.session_state
@@ -35,6 +34,7 @@ if "_initialise" not in etat:
 for champ in lien.CHAMPS:                           # empêche Streamlit d'oublier un champ masqué
     etat[champ] = etat.get(champ, lien.DEFAUTS[champ])
 etat["nb_logements"] = int(etat["nb_logements"])
+st.markdown(css(etat["theme"]), unsafe_allow_html=True)     # thème choisi dans le menu (clair, sombre, auto)
 
 menu.afficher()
 
@@ -56,10 +56,10 @@ export = texte_export(projet, resultats, evol, departement=etat["departement"], 
 
 # ─── Page ────────────────────────────────────────────────────────────────────
 entete, version = st.columns(COLONNES_ENTETE)
-entete.markdown(f'<div class="entete-titre"><div class="titre-page">{logo()}{TITRE}</div>'
+entete.markdown(f'<div class="entete-titre"><h1 class="titre-page">{logo()}{TITRE}</h1>'
                 f'{logo_hub(URL_HUB, INFOBULLE_HUB)}</div>', unsafe_allow_html=True)
-version.markdown(f'<div style="text-align:right"><span class="version" title="{INFOBULLE_VERSION}">{LIBELLE_VERSION}</span></div>',
-                 unsafe_allow_html=True)
+version.markdown(f'<div style="text-align:right"><span class="version" title="{INFOBULLE_VERSION}">{LIBELLE_VERSION}'
+                 f'<span class="sr-only"> — {INFOBULLE_VERSION}</span></span></div>', unsafe_allow_html=True)
 if hors_champ(projet):          # usage soumis à la RE2020 seulement depuis le 1er mai 2026 : aucun seuil
     st.error(MESSAGE_HORS_CHAMP)
     st.caption(PIED_DE_PAGE)

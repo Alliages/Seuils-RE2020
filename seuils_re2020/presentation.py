@@ -26,7 +26,7 @@ TEXTES_APPLICABLES = {
 ESPACE_MILLIERS = " "          # espace fine insécable, typographie française
 AVERTISSEMENT = "Document non officiel, à utiliser avec toutes les vérifications nécessaires."
 MENTION_TRAVAUX = ("Extension et surélévation : non exportées. Le régime applicable et les seuils exigés "
-                   "sont à lire dans l'onglet « Extension et surélévation » de l'outil.")
+                   "sont à lire dans l’onglet « Extension et surélévation » de l’outil.")
 LARGEUR_LIBELLE = 20
 
 
@@ -106,11 +106,11 @@ def recapitulatif(projet, departement=None):
     """Une ligne qui résume les saisies principales."""
     morceaux = [libelle_usage(projet.usage_id),
                 libelle_departement(departement) if departement else projet.zone,
-                LIBELLES_ALTITUDE[projet.altitude], f"Sref {nombre_fr(projet.sref, 0)} m²"]
+                LIBELLES_ALTITUDE[projet.altitude], f"Sref {nombre_fr(projet.sref, 0)} m²"]
     if projet.usage_id in USAGES_LOGEMENT:
         pluriel = "s" if projet.nb_logements > 1 else ""
         morceaux.append(f"{nombre_fr(projet.nb_logements, 0)} logement{pluriel} "
-                        f"(Smoylgt {nombre_fr(projet.sref / projet.nb_logements, 1)} m²)")
+                        f"(Smoylgt {nombre_fr(projet.sref / projet.nb_logements, 1)} m²)")
     morceaux.append(f"Catégorie {projet.categorie}")
     return " · ".join(morceaux)
 
@@ -124,17 +124,17 @@ def details(projet):
     if visible["igh"]:
         morceaux.append(f"IGH : {oui_non(projet.igh)}")
     if visible["scombles"]:
-        morceaux.append(f"combles {nombre_fr(projet.scombles, 0)} m²")
+        morceaux.append(f"combles {nombre_fr(projet.scombles, 0)} m²")
     if visible["hsp"]:
         morceaux.append(f"HSP {nombre_fr(projet.hsp, 2)} m")
     if visible["sagrement"]:
-        morceaux.append(f"agrément {nombre_fr(projet.sagrement, 0)} m² ({nombre_fr(100 * taux_agrement(projet), 1)} % de la SHAB)")
+        morceaux.append(f"agrément {nombre_fr(projet.sagrement, 0)} m² ({nombre_fr(100 * taux_agrement(projet), 1)} % de la SHAB)")
     reseau = "non" if not projet.rcu else ("oui, classé" if projet.rcu_classe else "oui, non classé")
     morceaux.append(f"réseau de chaleur : {reseau}")
     morceaux.append(f"carbone (kg éq. CO₂/m²) : lot 1 = {nombre_fr(projet.iclot1, 0)}, lot 2 = {nombre_fr(projet.iclot2, 0)}, "
                     f"lot 13 = {nombre_fr(projet.iclot13, 0)}, données par défaut = {nombre_fr(projet.icded, 0)}")
     if visible["emprise_sup_1000"]:
-        morceaux.append(f"emprise au sol > 1 000 m² : {oui_non(projet.emprise_sup_1000)}")
+        morceaux.append(f"emprise au sol > 1 000 m² : {oui_non(projet.emprise_sup_1000)}")
     if visible["derogation_gaz"]:
         morceaux.append(f"dérogation gaz (Icénergie_maxmoyen = 280) : {oui_non(projet.derogation_gaz)}")
     if visible["classe_inertie"]:
@@ -172,10 +172,10 @@ def explication_dh(projet, valeur):
         raisons.append("la partie de bâtiment est climatisée en zone H2d ou H3 : DH_maxcat est majoré")
     if projet.usage_id == USAGE_LOGEMENT_COLLECTIF and projet.sref / projet.nb_logements <= SMOYLGT_DH and raisons:
         raisons.append(f"en logement collectif, la valeur dépend aussi de la surface moyenne des logements "
-                       f"(Smoylgt ≤ {SMOYLGT_DH} m²)")
+                       f"(Smoylgt ≤ {SMOYLGT_DH} m²)")
     if not raisons:
         raisons.append("la valeur DH_maxcat de cet usage est plus élevée que celle du logement")
-    return (f"DH_max dépasse {nombre_fr(DH_REFERENCE, 0)} °C.h (valeur du logement en catégorie 1, non climatisé) "
+    return (f"DH_max dépasse {nombre_fr(DH_REFERENCE, 0)} °C·h (valeur du logement en catégorie 1, non climatisé) "
             "parce que " + " ; ".join(raisons) + ".")
 
 

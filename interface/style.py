@@ -14,9 +14,19 @@ GUNMETAL = "#3f4045"         # texte courant, étape ouverte, titre du menu
 BRONZE_SPICE = "#c75000"     # couleur principale, famille carbone, survol des champs
 BLEU_NUIT = "#1f2238"        # titre, bandeau, dégradé du menu (maquette)
 JAUNE_ETE = "#ddd486"        # famille confort d'été (DH), ajoutée par la maquette
+BRONZE_TEXTE = "#a84300"     # Bronze Spice foncé : texte sur le fond de page (contraste 5,2 : 1)
 FOND = "#efefea"             # Ash Grey éclairci : fond de page
 FOND_DETAIL = "#dcdcd5"      # carte « Détail des modulations »
 BLANC = "#ffffff"
+# Thème sombre (contrastes ≥ 4,5 : 1 sur chaque fond)
+FOND_SOMBRE = "#14151f"      # fond de page
+SURFACE_SOMBRE = "#1f2238"   # cartes, menu (bleu nuit)
+SURFACE2_SOMBRE = "#2a2e4a"  # champs, détail des modulations
+TEXTE_SOMBRE = "#e8e8e2"     # texte courant
+TEXTE_DISCRET_SOMBRE = "#b9bacb"   # légendes
+ORANGE_SOMBRE = "#ff8a3d"    # Bronze Spice éclairci : liens, icônes, formules
+BORDURE_SOMBRE = "#4a4d63"
+THEMES = {"clair": "Clair", "sombre": "Sombre", "auto": "Auto"}     # « auto » suit le réglage du système
 
 # famille -> (fond clair de la carte, bande foncée et liseré, texte de la bande)
 COULEURS_FAMILLE = {
@@ -36,6 +46,7 @@ OMBRE_SURVOL = "0 8px 24px rgba(31, 34, 56, 0.22)"
 TOP_BOUTON = "90px"        # distance depuis le haut (bouton abaissé)
 GAUCHE_FERME = "8px"       # position du bouton quand le menu est replié
 GAUCHE_OUVERT = "308px"    # largeur du menu (300 px) + 8 px : bouton hors du menu
+LARGEUR_MOBILE = "640px"   # en dessous : le menu couvre l'écran, le bouton de fermeture passe à droite
 
 # ─── Favicon et menu (1.0.4) : hexagone à six secteurs, un par indicateur ────
 FAVICON_URL = "app/static/favicon.svg"     # servie par Streamlit (enableStaticServing)
@@ -60,7 +71,8 @@ CSS_REGIMES = "\n".join(f".bandeau.regime-{cle} {{ background: {fond}; color: {t
 # Champs de saisie (listes déroulantes, nombres, texte) : survol et focus bien visibles
 CHAMPS_SAISIE = ['[data-testid="stSelectbox"] div[data-rac][role="group"]', '[data-testid="stNumberInputContainer"]',
                  '[data-baseweb="select"] > div', '[data-baseweb="input"]']     # 2 derniers : anciennes versions
-SURVOL_CHAMPS = ", ".join(f"{c}:hover, {c}:focus-within" for c in CHAMPS_SAISIE)
+SURVOL_CHAMPS = ", ".join(f"{c}:hover" for c in CHAMPS_SAISIE)
+FOCUS_CHAMPS = ", ".join(f"{c}:focus-within" for c in CHAMPS_SAISIE)
 
 CSS = f"""
 <style>
@@ -88,6 +100,8 @@ section[data-testid="stSidebar"] [data-testid="stExpander"] details[open] > summ
 section[data-testid="stSidebar"] [data-testid="stExpander"] details[open] > summary:hover * {{
     color: var(--texte, {BLANC}) !important; fill: var(--texte, {BLANC}); }}
 section[data-testid="stSidebar"] label p {{ color: {GUNMETAL}; font-weight: 500; }}
+section[data-testid="stSidebar"] .st-key-theme label p {{ color: {BLANC}; }}     /* sélecteur de thème : sur le fond du menu */
+.st-key-theme {{ margin-bottom: .6rem; }}
 [data-testid="stSidebarCollapseButton"] button, [data-testid="stExpandSidebarButton"] {{
     background: {ASH_GREY}; border-radius: 50%; color: {BLEU_NUIT}; }}
 
@@ -102,9 +116,21 @@ section[data-testid="stSidebar"] label p {{ color: {GUNMETAL}; font-weight: 500;
 [data-testid="stSidebarCollapseButton"] {{ position: fixed !important; top: {TOP_BOUTON} !important;
     left: {GAUCHE_OUVERT} !important; z-index: 1000000 !important; visibility: visible !important; }}
 [data-testid="stSidebarCollapseButton"] button {{ visibility: visible !important; opacity: 1 !important; }}
+@media (max-width: {LARGEUR_MOBILE}) {{
+    [data-testid="stSidebarCollapseButton"] {{ left: auto !important; right: 8px !important; top: 8px !important; }}
+    [data-testid="stExpandSidebarButton"] {{ top: 8px !important; }}
+    .block-container {{ padding-top: 3.4rem; }}
+    .titre-page, [data-testid="stMarkdownContainer"] h1.titre-page {{ font-size: 1.9rem !important; }}
+    .logo-hub img {{ height: 2.6rem; }}
+}}
 
 /* ── Survol : champs, étapes, boutons, cartes ── */
-{SURVOL_CHAMPS} {{ border: 2px solid {BRONZE_SPICE} !important; background: {BLANC} !important; }}
+{SURVOL_CHAMPS} {{ border-color: {BRONZE_SPICE} !important; background: {BLANC} !important; }}
+{FOCUS_CHAMPS} {{ border-color: {BRONZE_SPICE} !important; background: {BLANC} !important;
+    box-shadow: 0 0 0 2px {BRONZE_SPICE} !important; }}
+/* Focus clavier visible partout (étapes du menu, onglets, boutons, liens) */
+summary:focus-visible, button:focus-visible, a:focus-visible, [role="tab"]:focus-visible {{
+    outline: 3px solid {BRONZE_SPICE} !important; outline-offset: 2px; }}
 [data-testid="stExpander"] summary:hover {{ background: {ASH_GREY}; }}
 .stDownloadButton button:hover, .stButton button:hover {{ background: {BRONZE_SPICE}; color: {BLANC};
     border-color: {BRONZE_SPICE}; }}
@@ -118,17 +144,19 @@ a:hover {{ color: {BLEU_NUIT} !important; }}
 .ico {{ font-family: 'Material Symbols Rounded'; font-weight: 400; font-style: normal; font-size: 1.25em;
     line-height: 1; vertical-align: -0.22em; margin-right: .4rem; letter-spacing: normal; display: inline-block; }}
 .titre-carte .ico {{ color: {BRONZE_SPICE}; }}
-.titre-carte {{ font-weight: 600; font-size: 1.1rem; color: {BLEU_NUIT}; margin-bottom: .4rem; }}
+.titre-carte, [data-testid="stMarkdownContainer"] h2.titre-carte {{ font-weight: 600; font-size: 1.1rem;
+    line-height: 1.4; color: {BLEU_NUIT}; margin: 0 0 .4rem 0; padding: 0; letter-spacing: normal; }}
 .formule {{ font-family: monospace; font-size: .85rem; color: {BLEU_NUIT}; line-height: 1.5; }}
-.formule.chiffres {{ color: {BRONZE_SPICE}; margin-bottom: .6rem; }}
+.formule.chiffres {{ color: {BRONZE_TEXTE}; margin-bottom: .6rem; }}
 
 /* ── Onglets ── */
 [data-testid="stTabs"] button[role="tab"] p {{ font-size: 1.02rem; font-weight: 600; }}
-[data-testid="stTabs"] button[role="tab"]:hover p {{ color: {BRONZE_SPICE}; }}
+[data-testid="stTabs"] button[role="tab"]:hover p {{ color: {BRONZE_TEXTE}; }}
 
 /* ── En-tête ── */
 .titre-page {{ font-family: 'Archivo Black', 'Work Sans', sans-serif; font-size: 2.75rem; color: {BLEU_NUIT};
-    line-height: 1.05; letter-spacing: .02em; }}
+    line-height: 1.05; letter-spacing: .02em; margin: 0; padding: 0; font-weight: 400; }}
+[data-testid="stMarkdownContainer"] h1.titre-page {{ font-size: 2.75rem; padding: 0; }}
 .titre-page img {{ height: .95em; width: .95em; margin-right: .35em; vertical-align: -0.08em; }}
 .entete-titre {{ display: flex; align-items: center; gap: 1.4rem; }}
 .logo-hub img {{ display: block; height: 3.6rem; width: auto; transition: transform .15s; }}
@@ -155,7 +183,7 @@ a:hover {{ color: {BLEU_NUIT} !important; }}
 [class*="st-key-encadre_existant"] [data-testid="stWidgetLabel"] {{ justify-content: center; }}
 /* même taille de libellé que « Surface des travaux » ; champ sur le fond des champs du menu (à remplir) */
 [class*="st-key-encadre_existant"] [data-testid="stWidgetLabel"] p {{ font-size: 1.05rem; color: {GUNMETAL};
-    white-space: nowrap; }}
+    text-wrap: balance; text-align: center; }}
 [class*="st-key-encadre_existant"] [data-testid="stNumberInputContainer"],
 [class*="st-key-encadre_existant"] [data-testid="stNumberInputContainer"] input,
 [class*="st-key-encadre_existant"] [data-testid="stNumberInputContainer"] button {{ background: {FOND}; }}
@@ -167,7 +195,7 @@ a:hover {{ color: {BLEU_NUIT} !important; }}
 .bandeau-regime::before {{ content: ""; position: absolute; left: -4.2rem; top: 50%; transform: translateY(-50%);
     border-style: solid; border-width: 1.6rem 0 1.6rem 2.4rem;
     border-color: transparent transparent transparent {BLEU_NUIT}; }}
-@media (max-width: 900px) {{ .bandeau-regime::before {{ display: none; }} }}
+@media (max-width: 1100px) {{ .bandeau-regime::before {{ display: none; }} }}
 {CSS_REGIMES}
 
 /* ── Menu : lien vers la carte des zones, sur une ligne ── */
@@ -180,44 +208,135 @@ a:hover {{ color: {BLEU_NUIT} !important; }}
 
 /* ── Cartes de seuils : fond clair, liseré et bande d'évolution foncés ── */
 .carte-seuil {{ background: var(--clair); border-radius: {RAYON_CARTE}; border-top: 7px solid var(--fonce);
-    box-shadow: {OMBRE}; margin-bottom: 1rem; overflow: hidden; transition: transform .15s, box-shadow .15s; }}
+    box-shadow: {OMBRE}; margin-bottom: 1rem; overflow: hidden; transition: transform .15s; }}
 .carte-seuil:hover {{ transform: translateY(-3px); box-shadow: {OMBRE_SURVOL}; }}
+@media (prefers-reduced-motion: reduce) {{
+    .carte-seuil, .logo-hub img, summary {{ transition: none !important; }}
+    .carte-seuil:hover, .logo-hub:hover img {{ transform: none; }}
+}}
 .carte-seuil .haut {{ padding: 1rem 1.3rem .7rem 1.3rem; }}
 .carte-seuil .nom {{ font-weight: 600; font-size: .95rem; color: {BLEU_NUIT}; display: flex; align-items: baseline;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
-.carte-seuil .valeur {{ font-family: 'Archivo Black', 'Work Sans', sans-serif; font-size: 2.2rem; color: {BLEU_NUIT};
+.carte-seuil .valeur {{ font-variant-numeric: tabular-nums; font-family: 'Archivo Black', 'Work Sans', sans-serif; font-size: 2.2rem; color: {BLEU_NUIT};
     margin-top: .25rem; }}
 .carte-seuil .unite {{ font-size: .82rem; color: {BLEU_NUIT}; opacity: .8; }}
 .carte-seuil .evol {{ background: var(--fonce); color: var(--texte-bande); font-size: .78rem; font-weight: 500;
     padding: .55rem 1.3rem; min-height: 2.2rem; }}
+[data-testid="stTable"] td {{ font-variant-numeric: tabular-nums; }}
+.sr-only {{ position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+    clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }}
 .pastille {{ display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; background: var(--fonce);
     margin-right: .45rem; flex-shrink: 0; }}
 </style>
 """
 
+# ─── Thème sombre : surcharges, injectées seulement si le thème est « sombre » (ou « auto » + système sombre) ──
+# Les éléments natifs de Streamlit (champs, onglets, tableaux…) n'ont pas de variables CSS : ils sont repris ici.
+CSS_SOMBRE = f"""
+:root {{ color-scheme: dark; }}
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{ background: {FOND_SOMBRE}; color: {TEXTE_SOMBRE}; }}
+[data-testid="stMain"] p, [data-testid="stMain"] li, [data-testid="stMain"] label,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] {{ color: {TEXTE_SOMBRE}; }}
+[data-testid="stMain"] [data-testid="stCaptionContainer"], [data-testid="stMain"] [data-testid="stCaptionContainer"] p {{
+    color: {TEXTE_DISCRET_SOMBRE}; }}
+[data-testid="stMain"] a, [data-testid="stMain"] a * {{ color: {ORANGE_SOMBRE}; }}
+a:hover {{ color: {BLANC} !important; }}
+/* menu */
+section[data-testid="stSidebar"] [data-testid="stExpander"] details {{ background: {SURFACE_SOMBRE};
+    border-top: 1px solid {BORDURE_SOMBRE}; border-right: 1px solid {BORDURE_SOMBRE};
+    border-bottom: 1px solid {BORDURE_SOMBRE}; }}
+section[data-testid="stSidebar"] [data-testid="stExpander"] summary, section[data-testid="stSidebar"] label p,
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p, .renvoi-onglet {{ color: {TEXTE_SOMBRE}; }}
+section[data-testid="stSidebar"] [data-testid="stExpander"] details:not([open]) > summary:hover,
+section[data-testid="stSidebar"] [data-testid="stExpander"] details:not([open]) > summary:hover * {{
+    color: {BLEU_NUIT} !important; }}
+section[data-testid="stSidebar"] a, .lien-zones a {{ color: {ORANGE_SOMBRE}; }}
+.lien-zones .ico, .renvoi-onglet .ico, .titre-carte .ico {{ color: {ORANGE_SOMBRE}; }}
+/* champs */
+[data-testid="stSelectbox"] div[data-rac][role="group"], [data-testid="stNumberInputContainer"],
+[data-testid="stNumberInputContainer"] input, [data-testid="stNumberInputContainer"] button,
+[data-baseweb="select"] > div, [data-baseweb="input"], [data-baseweb="input"] input {{
+    background: {SURFACE2_SOMBRE}; color: {TEXTE_SOMBRE}; border-color: {BORDURE_SOMBRE}; }}
+[data-baseweb="select"] svg, [data-testid="stNumberInputContainer"] svg {{ fill: {TEXTE_SOMBRE}; }}
+[data-testid="stSelectbox"] *, [data-baseweb="select"] * {{ color: {TEXTE_SOMBRE}; }}
+.logo-hub img {{ background: {FOND}; border-radius: 8px; padding: 4px; box-sizing: content-box; }}
+[data-baseweb="popover"] > div, [data-baseweb="menu"], ul[role="listbox"], ul[role="listbox"] li {{
+    background: {SURFACE2_SOMBRE}; color: {TEXTE_SOMBRE}; }}
+ul[role="listbox"] li:hover, ul[role="listbox"] li[aria-selected="true"] {{ background: {SURFACE_SOMBRE}; }}
+[data-testid="stSelectbox"] div[data-rac][role="group"]:hover, [data-testid="stNumberInputContainer"]:hover,
+[data-baseweb="select"] > div:hover, [data-baseweb="input"]:hover {{ background: {SURFACE2_SOMBRE} !important; }}
+[data-testid="stSelectbox"] div[data-rac][role="group"]:focus-within, [data-testid="stNumberInputContainer"]:focus-within,
+[data-baseweb="select"] > div:focus-within, [data-baseweb="input"]:focus-within {{
+    background: {SURFACE2_SOMBRE} !important; box-shadow: 0 0 0 2px {ORANGE_SOMBRE} !important; }}
+[data-testid="stCheckbox"] label span, [data-testid="stRadio"] label span {{ color: {TEXTE_SOMBRE}; }}
+/* onglets, cartes, bandeaux */
+[data-testid="stTabs"] button[role="tab"] p {{ color: {TEXTE_SOMBRE}; }}
+[data-testid="stTabs"] button[role="tab"]:hover p {{ color: {ORANGE_SOMBRE}; }}
+[class*="st-key-carte"], .barre-recap {{ background: {SURFACE_SOMBRE}; color: {TEXTE_SOMBRE}; }}
+[class*="st-key-carte_detail"] {{ background: {SURFACE2_SOMBRE}; }}
+[class*="st-key-carte_detail"] [data-testid="stExpander"] details, [data-testid="stExpander"] details {{
+    background: {SURFACE_SOMBRE}; border-color: {BORDURE_SOMBRE}; }}
+[data-testid="stExpander"] summary, [data-testid="stExpander"] summary * {{ color: {TEXTE_SOMBRE}; }}
+[data-testid="stExpander"] summary:hover {{ background: {SURFACE2_SOMBRE}; }}
+.titre-carte, [data-testid="stMarkdownContainer"] h2.titre-carte, .titre-complement, .rappel-travaux,
+.part-existant {{ color: {TEXTE_SOMBRE}; }}
+.formule {{ color: {TEXTE_SOMBRE}; }}
+.formule.chiffres {{ color: {ORANGE_SOMBRE}; }}
+.version {{ background: {SURFACE_SOMBRE}; border-color: {BORDURE_SOMBRE}; color: {TEXTE_SOMBRE}; }}
+.titre-page, [data-testid="stMarkdownContainer"] h1.titre-page {{ color: {TEXTE_SOMBRE}; }}
+.valeur-travaux {{ background: {SURFACE2_SOMBRE}; color: {TEXTE_SOMBRE}; }}
+[class*="st-key-encadre"] {{ border-color: {TEXTE_DISCRET_SOMBRE}; }}
+[class*="st-key-encadre_existant"] [data-testid="stWidgetLabel"] p {{ color: {TEXTE_SOMBRE}; }}
+[class*="st-key-encadre_existant"] [data-testid="stNumberInputContainer"],
+[class*="st-key-encadre_existant"] [data-testid="stNumberInputContainer"] input,
+[class*="st-key-encadre_existant"] [data-testid="stNumberInputContainer"] button {{ background: {SURFACE2_SOMBRE}; }}
+.bandeau {{ border: 1px solid {BORDURE_SOMBRE}; }}
+/* tableaux, code, boutons */
+[data-testid="stTable"] table, [data-testid="stTable"] th, [data-testid="stTable"] td {{
+    color: {TEXTE_SOMBRE}; background: transparent; border-color: {BORDURE_SOMBRE}; }}
+[data-testid="stCode"] pre, [data-testid="stCode"] code, [data-testid="stCode"] {{
+    background: {SURFACE2_SOMBRE}; color: {TEXTE_SOMBRE}; }}
+.stDownloadButton button, .stButton button {{ background: {SURFACE2_SOMBRE}; color: {TEXTE_SOMBRE};
+    border-color: {BORDURE_SOMBRE}; }}
+.stDownloadButton button:hover, .stButton button:hover {{ background: {ORANGE_SOMBRE}; color: {FOND_SOMBRE};
+    border-color: {ORANGE_SOMBRE}; }}
+summary:focus-visible, button:focus-visible, a:focus-visible, [role="tab"]:focus-visible {{
+    outline-color: {ORANGE_SOMBRE} !important; }}
+"""
+
+
+def css(theme="clair"):
+    """Feuille de style complète pour le thème choisi (« clair », « sombre » ou « auto » = réglage du système)."""
+    if theme == "sombre":
+        return CSS + f"<style>{CSS_SOMBRE}</style>"
+    if theme == "auto":
+        return CSS + f"<style>@media (prefers-color-scheme: dark) {{ {CSS_SOMBRE} }}</style>"
+    return CSS
+
 
 def carte_seuil(nom, valeur, unite, famille, evolution="", icone=None, icone_evolution=None):
     """Carte HTML d'un seuil ; le texte est échappé. Sans icône : pastille de couleur."""
     clair, fonce, texte = COULEURS_FAMILLE[famille]
-    couleur_icone = BRONZE_SPICE if famille == "carbone" else BLEU_NUIT
-    marque = (f'<span class="ico" style="color:{couleur_icone}">{escape(icone)}</span>' if icone
-              else '<span class="pastille"></span>')
-    fleche = f'<span class="ico">{escape(icone_evolution)}</span>' if icone_evolution and evolution else ""
+    marque = (f'<span class="ico" aria-hidden="true" style="color:{BLEU_NUIT}">{escape(icone)}</span>' if icone
+              else '<span class="pastille" aria-hidden="true"></span>')
+    fleche = (f'<span class="ico" aria-hidden="true">{escape(icone_evolution)}</span>'
+              if icone_evolution and evolution else "")
     return (f'<div class="carte-seuil" style="--clair:{clair};--fonce:{fonce};--texte-bande:{texte}">'
-            f'<div class="haut"><div class="nom">{marque}{escape(nom)}</div>'
+            f'<div class="haut"><div class="nom" title="{escape(nom)}">{marque}{escape(nom)}</div>'
             f'<div class="valeur">{escape(valeur)}</div><div class="unite">{escape(unite)}</div></div>'
             f'<div class="evol">{fleche}{escape(evolution) or "&nbsp;"}</div></div>')
 
 
 def logo():
     """Favicon (hexagone à six secteurs) en image, pour le titre de la page et celui du menu."""
-    return f'<img src="{FAVICON_URL}" alt="">'
+    return f'<img src="{FAVICON_URL}" alt="" width="32" height="32">'
 
 
 def logo_hub(url, infobulle):
     """Logo du HUB, cliquable : ouvre le site du HUB dans un nouvel onglet."""
-    return (f'<a class="logo-hub" href="{escape(url)}" target="_blank" rel="noopener" title="{escape(infobulle)}">'
-            f'<img src="{LOGO_HUB_URL}" alt="{escape(infobulle)}"></a>')
+    return (f'<a class="logo-hub" href="{escape(url)}" target="_blank" rel="noopener noreferrer" '
+            f'title="{escape(infobulle)}" aria-label="{escape(infobulle)} (nouvel onglet)">'
+            f'<img src="{LOGO_HUB_URL}" alt="" width="44" height="58"></a>')
 
 
 def bande_six():

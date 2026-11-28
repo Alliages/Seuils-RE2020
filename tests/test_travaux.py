@@ -81,9 +81,9 @@ def test_onglet_et_lien():
     app.run()
     assert not app.exception
     page = " ".join(m.value for m in app.markdown)
-    assert "RE2020 light" in page and "20,0 %" in page
+    assert "RE2020 light" in page and "20,0 %" in page
     onglet = " ".join(m.value for m in app.tabs[1].markdown)
     assert onglet.count('class="carte-seuil"') == 3            # Bbio_max, Icconstruction_max, DH_max
     assert "regime-light" in onglet                            # bandeau coloré selon le régime
-    assert any("voir l'onglet" in m.value for m in app.sidebar.markdown)   # renvoi sous la Sref
+    assert any("voir l’onglet" in m.value for m in app.sidebar.markdown)   # renvoi sous la Sref
     assert app.query_params["travaux"] == "surelevation" and app.query_params["sexist"] == "800"
