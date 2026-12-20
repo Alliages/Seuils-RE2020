@@ -4,7 +4,7 @@
 
 [![Tests](https://github.com/Alliages/seuils-re2020/actions/workflows/tests.yml/badge.svg)](https://github.com/Alliages/seuils-re2020/actions/workflows/tests.yml)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)](requirements.txt)
-[![Version](https://img.shields.io/badge/version-1.1.0-af1d29.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.2.0-af1d29.svg)](CHANGELOG.md)
 [![Licence](https://img.shields.io/github/license/Alliages/seuils-re2020.svg)](LICENSE)
 
 # Les 6 seuils de la RE2020
