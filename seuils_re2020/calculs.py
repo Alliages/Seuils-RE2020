@@ -81,7 +81,7 @@ def _icenergie_moyen(projet, vars_):
         periode = PERIODE_ICENERGIE_APRES_DECRET
     else:
         periode = projet.periode_pc
-    return _table("icenergie_moyen", ("usage_id", projet.usage_id), ("rcu", "oui" if rcu else "non"),
+    return _table("moyen_icenergie", ("usage_id", projet.usage_id), ("rcu", "oui" if rcu else "non"),
                   ("periode", periode))
 
 
@@ -93,7 +93,7 @@ def _selon_textes(coefs, projet):
 
 
 def _icconstruction_moyen(projet):
-    lire = lambda p: _table("icconstruction_moyen", ("usage_id", projet.usage_id), ("periode", p))
+    lire = lambda p: _table("moyen_icconstruction", ("usage_id", projet.usage_id), ("periode", p))
     if projet.periode_pc == PERIODE_2028:
         return lire(PERIODE_2025) * COEF_IGH if projet.igh else lire(PERIODE_2028)
     if projet.periode_pc == PERIODE_2031:

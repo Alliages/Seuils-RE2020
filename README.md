@@ -4,7 +4,7 @@
 
 [![Tests](https://github.com/Alliages/seuils-re2020/actions/workflows/tests.yml/badge.svg)](https://github.com/Alliages/seuils-re2020/actions/workflows/tests.yml)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)](requirements.txt)
-[![Version](https://img.shields.io/badge/version-1.2.2-af1d29.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.2.4-af1d29.svg)](CHANGELOG.md)
 [![Licence](https://img.shields.io/github/license/Alliages/seuils-re2020.svg)](LICENSE)
 
 # Les 6 seuils de la RE2020
@@ -211,6 +211,7 @@ seuils_re2020/          moteur de calcul, sans dépendance à Streamlit
   expressions.py        évaluation sûre des formules de donnees/regles.csv
   donnees.py            lecture des tables
 donnees/                valeurs réglementaires et infobulles (CSV, séparateur « ; »)
+  README.md             index : quel fichier pour quel indicateur ou coefficient
 tests/                  cas de référence et tests automatiques
 outils/                 extraction depuis le classeur Excel, banc de test LibreOffice, diagnostic
 .streamlit/config.toml  thème (couleurs, polices)
@@ -222,12 +223,19 @@ CHANGELOG.md            journal des versions
 
 ## Données et sources
 
-Aucune valeur réglementaire n'est écrite dans le code. Tout est dans `donnees/`, et chaque
-ligne indique la cellule du classeur d'où elle provient (colonne `source`).
+Les valeurs réglementaires du calcul sont dans `donnees/`, avec leur origine (colonne `source` : cellule du
+classeur ou texte officiel). Seule exception : le coefficient IGH de 0,95, dans
+`seuils_re2020/variables.py` (`COEF_IGH`).
 
-- **Tables simples** : valeurs moyennes, Mbgéo, Mcgéo, Migéo, Mccat, Mbbruit, seuils des lots…
-- **`regles.csv`** : modulations qui dépendent de la surface, de la date ou d'autres saisies,
-  écrites en formules lisibles, par exemple `(47.5 - (0.095 * sref)) / bbiomaxmoyen`.
+**Pour trouver une valeur : [`donnees/README.md`](donnees/README.md)** indique, pour chaque indicateur et chaque
+coefficient (Mb, Mc, Mi), le fichier où il se trouve et les paramètres dont il dépend.
+
+- **`moyen_<indicateur>.csv`** : valeurs moyennes, un fichier par indicateur (`bbio`, `cepnr`, `cep`,
+  `icenergie`, `icconstruction`). DH n'en a pas : le texte fixe directement DH_max.
+- **Coefficients lus dans un tableau** : `mbgeo.csv`, `mbbruit.csv`, `mcgeo.csv`, `mcgeo_exception.csv`,
+  `mccat.csv`, `migeo.csv`, `miinfra_mivrd.csv`.
+- **`regles.csv`** : tous les autres coefficients et DH_max. Ce sont des modulations qui dépendent de la
+  surface, de la date ou d'autres saisies, écrites en formules lisibles, par exemple `(47.5 - (0.095 * sref)) / bbiomaxmoyen`.
 - **`aides.csv`** : infobulles reprises de la colonne I de l'onglet de saisie du classeur.
   **`aides_complements.csv`** : définitions de l'annexe pour les autres champs.
 - **`travaux_cas.csv`, `travaux_regimes.csv`, `travaux_dh.csv`** : extensions et surélévations

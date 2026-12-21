@@ -1,13 +1,13 @@
 """
 Paramètres et constantes du calculateur, regroupés ici pour la lisibilité.
 
-Aucune valeur réglementaire n'est écrite dans le code : elles sont toutes dans donnees/*.csv.
-Ce fichier ne contient que des listes de choix, des libellés et des paramètres techniques.
+Les valeurs réglementaires du calcul sont dans donnees/*.csv (index : donnees/README.md), sauf le
+coefficient IGH (COEF_IGH, plus bas). Le reste de ce fichier : listes de choix, libellés, paramètres techniques.
 """
 from pathlib import Path
 
 # ─── Version de l'outil ──────────────────────────────────────────────────────
-VERSION = "1.2.2"
+VERSION = "1.2.4"
 
 # ─── Indicateurs : (clé, libellé, unité, décimales affichées, famille) ───────
 INDICATEURS = [
@@ -70,7 +70,7 @@ PERIODES_APRES_DECRET = {PERIODE_2028, PERIODE_2031}
 # 2031 = 95 % de la valeur 2028 standard (point d'interprétation encore ouvert).
 COEF_IGH = 0.95
 
-# ─── Icénergie_maxmoyen (donnees/icenergie_moyen.csv) ────────────────────────
+# ─── Icénergie_maxmoyen (donnees/moyen_icenergie.csv) ────────────────────────
 PERIODE_ICENERGIE_APRES_DECRET = "à partir de 2028"  # une seule colonne pour 2028 à 2030 et 2031
 # Dérogation RCU classé : PC déposé avant le 31/12/2027 et réseau classé -> valeurs RCU de 2022-2024.
 PERIODES_DEROGATION_RCU = {PERIODE_2022, PERIODE_2025}

@@ -59,13 +59,15 @@ def index(nom, *cles):
 
 @lru_cache(maxsize=None)
 def moyennes():
-    return {int(l["usage_id"]): {"bbio": float(l["bbio_maxmoyen"]), "cepnr": float(l["cepnr_maxmoyen"]),
-                                 "cep": float(l["cep_maxmoyen"])} for l in table("moyennes")}
+    """{id: {'bbio': …, 'cepnr': …, 'cep': …}} : valeurs moyennes qui ne dépendent que de l'usage."""
+    tables = {cle: index(f"moyen_{cle}", "usage_id") for cle in ("bbio", "cepnr", "cep")}
+    return {i: {cle: t[(str(i),)] for cle, t in tables.items()} for i in usages()}
 
 
 @lru_cache(maxsize=None)
 def seuils_lots():
-    return {int(l["usage_id"]): (float(l["seuil_infra"]), float(l["seuil_vrd"])) for l in table("seuils_lots")}
+    """{id: (seuil du lot 2 pour Miinfra, seuil du lot 1 pour Mivrd)}"""
+    return {int(l["usage_id"]): (float(l["seuil_infra"]), float(l["seuil_vrd"])) for l in table("miinfra_mivrd")}
 
 
 @lru_cache(maxsize=None)

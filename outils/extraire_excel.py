@@ -196,9 +196,10 @@ lignes = []
 for i, _, d in USAGES:
     rb = next(r for r in range(5, 33) if norm(val("Calcul_bbio", f"D{r}")) == norm(d))
     re_ = next(r for r in range(6, 34) if norm(val("Calcul_energie", f"D{r}")) == norm(d))
-    lignes.append((i, val("Calcul_bbio", f"E{rb}"), val("Calcul_energie", f"E{re_}"),
-                   val("Calcul_energie", f"F{re_}"), f"Calcul_bbio!E{rb};Calcul_energie!E{re_}:F{re_}"))
-ecrire("moyennes.csv", ["usage_id", "bbio_maxmoyen", "cepnr_maxmoyen", "cep_maxmoyen", "source"], lignes)
+    lignes.append((i, ("Calcul_bbio", f"E{rb}"), ("Calcul_energie", f"E{re_}"), ("Calcul_energie", f"F{re_}")))
+for n, cle in enumerate(("bbio", "cepnr", "cep"), start=1):
+    ecrire(f"moyen_{cle}.csv", ["usage_id", "valeur", "source"],
+           [(l[0], val(*l[n]), "!".join(l[n])) for l in lignes])
 
 # Icconstruction_maxmoyen (valeurs officielles ; la dérogation IGH est appliquée par le moteur)
 lignes = []
@@ -208,7 +209,7 @@ for r in range(5, 23):
         v = val("Calcul_matiere", f"{col}{r}")
         for i in PAR_PRINCIPAL[norm(principal)]:
             lignes.append((i, periode, v if isinstance(v, (int, float)) else "NA", f"Calcul_matiere!{col}{r}"))
-ecrire("icconstruction_moyen.csv", ["usage_id", "periode", "valeur", "source"], lignes)
+ecrire("moyen_icconstruction.csv", ["usage_id", "periode", "valeur", "source"], lignes)
 
 # Icénergie_maxmoyen : clé « usage détaillé - RCU / - autres cas »
 lignes = []
@@ -221,7 +222,7 @@ for r in range(6, 62):
         v = val("Calcul_energie", f"{col}{r}")
         lignes.append((PAR_DETAIL[norm(detail)], "oui" if cas == "RCU" else "non", periode,
                        v if isinstance(v, (int, float)) else "NA", f"Calcul_energie!{col}{r}"))
-ecrire("icenergie_moyen.csv", ["usage_id", "rcu", "periode", "valeur", "source"], lignes)
+ecrire("moyen_icenergie.csv", ["usage_id", "rcu", "periode", "valeur", "source"], lignes)
 
 
 # ─── Tables géographiques (Mbgéo, Mcgéo, Migéo) ─────────────────────────────
@@ -286,7 +287,7 @@ for k in range(18):
     for i in PAR_PRINCIPAL[norm(val("Calcul_matiere", f"{col}53"))]:
         lignes.append((i, val("Calcul_matiere", f"{col}54"), val("Calcul_matiere", f"{col}59"),
                        f"Calcul_matiere!{col}54;{col}59"))
-ecrire("seuils_lots.csv", ["usage_id", "seuil_infra", "seuil_vrd", "source"], lignes)
+ecrire("miinfra_mivrd.csv", ["usage_id", "seuil_infra", "seuil_vrd", "source"], lignes)
 
 
 # ─── Blocs « ICI » : règles conditionnelles ──────────────────────────────────

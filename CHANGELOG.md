@@ -3,6 +3,18 @@
 Numérotation : 0.8.x et 0.9.x tant que l'outil n'était pas validé, puis 1.0.0 (version initiale).
 Chiffre pair = évolution importante, chiffre impair = correction.
 
+## 1.2.4 — 21 décembre 2026
+
+Fichiers de `donnees/` plus lisibles. Aucune valeur ni aucun résultat ne change.
+
+- **Valeurs moyennes** : un fichier par indicateur. `moyennes.csv` est découpé en `moyen_bbio.csv`,
+  `moyen_cepnr.csv` et `moyen_cep.csv` ; `icenergie_moyen.csv` devient `moyen_icenergie.csv` et
+  `icconstruction_moyen.csv` devient `moyen_icconstruction.csv`.
+- **Miinfra et Mivrd** : `seuils_lots.csv` devient `miinfra_mivrd.csv`.
+- **Index** : `donnees/README.md` indique le fichier et les paramètres de chaque indicateur et de chaque
+  coefficient. Un test vérifie qu'il cite tous les fichiers et tous les coefficients de `regles.csv`.
+- **README** : le coefficient IGH (0,95) est signalé comme la seule valeur réglementaire du calcul écrite dans le code.
+
 ## 1.2.2 — 21 décembre 2026
 
 - **Adresse du projet** (facultatif, étape 1) : remplit le département et l'altitude avec les services de
