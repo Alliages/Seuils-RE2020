@@ -5,10 +5,10 @@ Les valeurs saisies restent dans st.session_state, sous le nom du champ (voir li
 import streamlit as st
 
 from interface import icones as I
-from interface import lien, style
-from interface.parametres import (AFFICHER_LIENS_OUTILS, AIDE_ICDED_AVANT_RETEX, AIDE_IGH_GRISE, AIDES_REMPLACEES, ETAPES, LIBELLES,
-                                  LIBELLE_THEME, LIEN_ZONES, MESSAGE_HORS_CHAMP_MENU, RENVOI_TRAVAUX, SREF_RENVOI_TRAVAUX, TEXTE_AGREMENT,
-                                  TEXTE_ALTITUDE, TEXTE_CARBONE, TEXTE_SMOYLGT, TITRE_MENU, URL_ZONES)
+from interface import adresse, lien, style
+from interface.parametres import (AFFICHER_LIENS_OUTILS, AIDE_ICDED_AVANT_RETEX, AIDE_IGH_GRISE, AIDES_REMPLACEES, ETAPES, EXEMPLE_ADRESSE, LIBELLES,
+                                  LIBELLE_THEME, LIEN_ZONES, MESSAGE_HORS_CHAMP_MENU, RENVOI_TRAVAUX, SREF_RENVOI_TRAVAUX, TEXTE_ADRESSE,
+                                  TEXTE_ADRESSE_TROUVEE, TEXTE_AGREMENT, TEXTE_CARBONE, TEXTE_SMOYLGT, TITRE_MENU, URL_ZONES)
 from seuils_re2020 import decret_applicable, donnees, hors_champ_saisie
 from seuils_re2020.presentation import (champs_utiles, libelle_departement, libelle_usage, nombre_fr,
                                         unite_surface)
@@ -44,6 +44,35 @@ def _changement_usage():
         etat["nb_logements"] = 1
 
 
+def _changement_adresse():
+    """Adresse validée : remplit département et altitude. Effacée ou en échec : rend la main sur les deux champs."""
+    etat["_lieu"] = etat["_erreur_adresse"] = None
+    texte = etat["adresse"].strip()
+    if not texte:
+        return
+    try:
+        lieu = adresse.chercher(texte)
+    except adresse.AdresseErreur as erreur:
+        etat["_erreur_adresse"] = str(erreur)
+        return
+    etat["_lieu"] = lieu
+    etat["departement"], etat["altitude"] = lieu["departement"], lieu["altitude"]
+
+
+def _adresse():
+    """Champ adresse et résultat de la recherche ; renvoie True si l'adresse fixe département et altitude."""
+    st.text_input(placeholder=EXEMPLE_ADRESSE, max_chars=adresse.LONGUEUR_MAX, on_change=_changement_adresse,
+                  **champ("adresse"))
+    lieu, erreur = etat.get("_lieu"), etat.get("_erreur_adresse")
+    if erreur:
+        st.warning(erreur)
+    elif lieu:
+        st.caption(TEXTE_ADRESSE_TROUVEE.format(libelle=lieu["libelle"], metres=nombre_fr(lieu["metres"], 0)))
+    else:
+        st.caption(TEXTE_ADRESSE)
+    return bool(lieu)
+
+
 def afficher():
     with st.sidebar:
         st.markdown(f'<div class="titre-menu">{style.logo()}{TITRE_MENU}</div>{style.bande_six()}',
@@ -62,13 +91,14 @@ def _batiment():
         st.selectbox(options=list(donnees.usages()), format_func=libelle_usage, on_change=_changement_usage,
                      **champ("usage_id"))
         usage = etat["usage_id"]
-        st.selectbox(options=DEPARTEMENTS, format_func=libelle_departement, **champ("departement"))
+        par_adresse = _adresse()
+        st.selectbox(options=DEPARTEMENTS, format_func=libelle_departement, disabled=par_adresse,
+                     **champ("departement"))
         if AFFICHER_LIENS_OUTILS:
             st.markdown(f'<div class="lien-zones">{I.ico_html(I.LIENS["zones"])}<a href="{URL_ZONES}" target="_blank" rel="noopener noreferrer">'
                         f'{LIEN_ZONES}<span class="sr-only"> (nouvel onglet)</span></a></div>', unsafe_allow_html=True)
         st.selectbox(options=ALTITUDES, format_func=lambda a: LIBELLES_ALTITUDE[a][len("altitude "):],
-                     **champ("altitude"))
-        st.caption(TEXTE_ALTITUDE)
+                     disabled=par_adresse, **champ("altitude"))
         st.number_input(min_value=1.0, max_value=borne_max("sref"), step=10.0, **champ("sref", unite=unite_surface(usage)))
         if etat["sref"] < SREF_RENVOI_TRAVAUX:
             st.markdown(f'<div class="renvoi-onglet">{I.ico_html(I.DIVERS["alerte"])}{RENVOI_TRAVAUX}</div>',

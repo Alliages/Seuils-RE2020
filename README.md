@@ -4,7 +4,7 @@
 
 [![Tests](https://github.com/Alliages/seuils-re2020/actions/workflows/tests.yml/badge.svg)](https://github.com/Alliages/seuils-re2020/actions/workflows/tests.yml)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)](requirements.txt)
-[![Version](https://img.shields.io/badge/version-1.2.0-af1d29.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.2.2-af1d29.svg)](CHANGELOG.md)
 [![Licence](https://img.shields.io/github/license/Alliages/seuils-re2020.svg)](LICENSE)
 
 # Les 6 seuils de la RE2020
@@ -39,8 +39,11 @@ Vous renseignez les caractéristiques de votre projet (type de bâtiment, dépar
 altitude, surface, nombre de logements…). L'outil affiche aussitôt les six seuils à
 respecter, avec leur unité, puis le détail du calcul.
 
-Il est fait pour les projets dont le permis de construire est déposé à partir du
-1er juillet 2026 (décret n° 2026-200).
+Il fonctionne pour toutes les dates de dépôt du permis de construire depuis l'entrée en
+vigueur de la RE2020 (2022), et plus seulement à partir du 1er juillet 2026 : choisir la
+période à l'étape 2 du menu, l'outil applique les règles en vigueur à cette date. Les usages
+soumis à la RE2020 depuis le 1er mai 2026 seulement (hôtels, commerces…) n'ont pas de seuil
+avant cette date.
 
 ## Comment l'utiliser en quatre étapes
 
@@ -49,7 +52,8 @@ Il est fait pour les projets dont le permis de construire est déposé à partir
 2. **Renseigner le menu de gauche**, étape par étape : bâtiment, permis de construire,
    contraintes extérieures, carbone, réseau de chaleur, label. Seuls les champs utiles au
    type de bâtiment choisi apparaissent. Le point d'interrogation (?) à côté de chaque champ
-   en donne la définition.
+   en donne la définition. Saisir l'adresse du projet (facultatif) remplit le département et
+   l'altitude, alors grisés ; l'effacer permet de les choisir soi-même.
 3. **Lire les résultats** : six cartes colorées, une par seuil. Chaque carte indique si le
    seuil reste identique en 2028 et 2031 ou s'il évolue.
 4. **Garder une trace** : voir « Sauvegarder et exporter » ci-dessous.
@@ -68,7 +72,8 @@ bouton « « » en haut à gauche.
 - **Sauvegarder par lien** : l'adresse de la page contient toutes vos saisies. Copiez-la
   pour retrouver votre projet plus tard. Le lien ne garde que les saisies : rouvert, il
   recalcule le projet avec la version en ligne de l'outil. Aucune donnée n'est stockée
-  sur un serveur.
+  sur un serveur. L'adresse du projet n'est pas dans le lien, seulement le département et
+  l'altitude ; elle est envoyée aux services de la Géoplateforme (IGN) pour la recherche.
 - **Télécharger (.txt)** : un fichier texte avec les six seuils, leurs formules et les
   valeurs des modulations. Il existe aussi une copie dans le presse-papiers. L'export ne couvre
   que la construction neuve : l'onglet « Extension et surélévation » n'y est pas repris.
@@ -191,6 +196,7 @@ app.py                  interface Streamlit (point d'entrée) : état, menu, cal
 interface/              interface Streamlit
   parametres.py         titres, adresses, libellés des champs, textes affichés, mise en page
   menu.py               menu latéral en cinq étapes
+  adresse.py            adresse -> département et altitude (Géoplateforme, IGN)
   onglet_neuf.py        onglet Construction neuve (seuils, détail, lien, export)
   onglet_extension.py   onglet Extension et surélévation
   style.py, icones.py   palette et feuille de style, icônes

@@ -11,7 +11,7 @@ from seuils_re2020.variables import VERSION
 TITRE = "Les 6 seuils de la RE2020"
 TITRE_MENU = "Les paramètres du projet"
 LIBELLE_VERSION = f"v{VERSION}"
-DATE_VERSION = "28 novembre 2026"                  # date de publication (celle de CHANGELOG.md)
+DATE_VERSION = "21 décembre 2026"                  # date de publication (celle de CHANGELOG.md)
 INFOBULLE_VERSION = f"Version {VERSION} publiée le {DATE_VERSION}"     # affichée au survol de la version
 PIED_DE_PAGE = ("Document non officiel, à utiliser avec toutes les vérifications nécessaires · licence GNU GPL v3 · "
                 "Guillaume Meunier.")
@@ -37,7 +37,7 @@ ETAPES = {"batiment": "1 · Bâtiment", "permis": "2 · Permis de construire (PC
           "reseau": "5 · Réseau de chaleur et label"}
 # Libellé de chaque champ ; {unite} est remplacé par l'unité de la Sref (m² SHAB ou m² SU)
 LIBELLES = {
-    "usage_id": "Usage", "departement": "Département", "altitude": "Altitude du terrain",
+    "usage_id": "Usage", "adresse": "Adresse du projet (facultatif)", "departement": "Département", "altitude": "Altitude du terrain",
     "sref": "Surface de référence Sref ({unite})", "nb_logements": "Nombre de logements (NL)",
     "scombles": "Combles aménagés de moins de 1,8 m (m²)", "hsp": "Hauteur sous plafond moyenne (m)",
     "sagrement": "Surface cumulée d’agrément extérieur (m²)", "igh": "Immeuble de grande hauteur (IGH)",
@@ -56,8 +56,21 @@ LIBELLES = {
     "typologie": "Type de travaux", "sexistant": "Sref des locaux existants ({unite})",
 }
 # Infobulles qui remplacent celles du classeur (donnees/aides.csv)
-AIDES_REMPLACEES = {"altitude": "Altitude du terrain, à lire sur une carte (lien sous le champ)."}
-TEXTE_ALTITUDE = "Pour lire l’altitude : [cartes.gouv.fr](https://cartes.gouv.fr/explorer-les-cartes/)"
+AIDES_REMPLACEES = {
+    "altitude": "Altitude du terrain : remplie à partir de l’adresse, ou à choisir ici.",
+    "adresse": ("Remplit le département et l’altitude, qui sont alors grisés ; effacer l’adresse pour les choisir "
+                "soi-même. L’adresse est envoyée aux services de la Géoplateforme (IGN) ; elle n’est gardée ni "
+                "dans le lien de sauvegarde, ni dans l’export.")}
+# Adresse du projet (voir adresse.py)
+EXEMPLE_ADRESSE = "Numéro, rue, commune"
+TEXTE_ADRESSE = "Remplit le département et l’altitude. Valider avec Entrée."
+TEXTE_ADRESSE_TROUVEE = ("Lieu retenu : {libelle}, altitude {metres} m (IGN). À vérifier ; "
+                         "effacer l’adresse pour modifier les deux champs grisés.")
+ADRESSE_INTROUVABLE = "Adresse introuvable : la préciser, ou choisir le département et l’altitude ci-dessous."
+ADRESSE_HORS_METROPOLE = ("Adresse hors métropole : l’outil ne couvre pas ce territoire. Vérifier la commune, "
+                          "ou choisir le département et l’altitude ci-dessous.")
+ADRESSE_INDISPONIBLE = ("Le service de l’IGN n’a pas donné l’altitude de cette adresse : réessayer plus tard, "
+                        "ou choisir le département et l’altitude ci-dessous.")
 LIBELLE_THEME = "Thème d’affichage"
 AIDE_IGH_GRISE = ("Les règles IGH (décret n° 2026-200) ne s’appliquent qu’aux permis de construire déposés "
                   "à partir du 1er juillet 2026 : choisir la date de dépôt à l’étape 2.")

@@ -10,7 +10,7 @@ from html import escape
 ONGLETS = {"neuf": "domain_add", "extension": "add_home_work"}
 ETAPES = {"batiment": "apartment", "permis": "description", "contraintes": "noise_aware",
           "carbone": "co2", "reseau": "heat"}
-CHAMPS = {"usage_id": "category", "departement": "location_on", "altitude": "landscape", "sref": "square_foot",
+CHAMPS = {"usage_id": "category", "adresse": "home_pin", "departement": "location_on", "altitude": "landscape", "sref": "square_foot",
           "nb_logements": "door_front", "scombles": "roofing", "hsp": "height", "sagrement": "balcony",
           "igh": "domain", "periode_pc": "calendar_month", "pc_apres_juillet_2026": "event",
           "pc_apres_mai_2026": "event", "emprise_sup_1000": "crop_free", "derogation_gaz": "local_fire_department",

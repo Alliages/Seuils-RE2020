@@ -259,6 +259,11 @@ section[data-testid="stSidebar"] a, .lien-zones a {{ color: {ORANGE_SOMBRE}; }}
     background: {SURFACE2_SOMBRE}; color: {TEXTE_SOMBRE}; border-color: {BORDURE_SOMBRE}; }}
 [data-baseweb="select"] svg, [data-testid="stNumberInputContainer"] svg {{ fill: {TEXTE_SOMBRE}; }}
 [data-testid="stSelectbox"] *, [data-baseweb="select"] * {{ color: {TEXTE_SOMBRE}; }}
+[data-testid="stTextInputRootElement"], [data-testid="stTextInputRootElement"] input {{
+    background: {SURFACE2_SOMBRE} !important; color: {TEXTE_SOMBRE}; }}
+[data-testid="stTextInputRootElement"]:not(:focus-within) {{ border-color: {BORDURE_SOMBRE}; }}
+[data-testid="stTextInput"] input::placeholder {{ color: {TEXTE_DISCRET_SOMBRE}; }}
+[data-testid="stSelectbox"] input:disabled {{ color: {TEXTE_DISCRET_SOMBRE}; -webkit-text-fill-color: {TEXTE_DISCRET_SOMBRE}; }}
 .logo-hub img {{ background: {FOND}; border-radius: 8px; padding: 4px; box-sizing: content-box; }}
 [data-baseweb="popover"] > div, [data-baseweb="menu"], ul[role="listbox"], ul[role="listbox"] li {{
     background: {SURFACE2_SOMBRE}; color: {TEXTE_SOMBRE}; }}

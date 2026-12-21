@@ -3,6 +3,15 @@
 Numérotation : 0.8.x et 0.9.x tant que l'outil n'était pas validé, puis 1.0.0 (version initiale).
 Chiffre pair = évolution importante, chiffre impair = correction.
 
+## 1.2.2 — 21 décembre 2026
+
+- **Adresse du projet** (facultatif, étape 1) : remplit le département et l'altitude avec les services de
+  la Géoplateforme (IGN), puis grise ces deux champs ; effacer l'adresse les rend modifiables. Remplace le
+  lien vers cartes.gouv.fr. L'adresse n'entre ni dans le lien de sauvegarde, ni dans l'export.
+- **Thème sombre** : champ de texte et texte des listes grisées lisibles.
+- **README** : l'outil couvre toutes les dates de dépôt du PC depuis 2022, et plus seulement celles à partir
+  du 1er juillet 2026.
+
 ## 1.2.0 — 28 novembre 2026
 
 Thème sombre avec sélecteur, accessibilité et typographie (revue selon les Web Interface Guidelines de Vercel).
